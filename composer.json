@@ -1,0 +1,41 @@
+{
+    "name": "devinosh/laravel-logs",
+    "description": "Easy to use Logs for models",
+    "keywords": [
+        "Logs","log model activity","model"
+    ],
+    "homepage": "https://github.com/devinosh/laravel-logs",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "saeed hooshyar",
+            "email": "saeedhooshyar70@gmail.com",
+            "homepage": "https://saeidhooshyar.ir",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^7.0",
+        "illuminate/database": "~5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Devinosh\\Logs\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Devinosh\\Logs\\Tests\\": "tests"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Devinosh\\Logs\\LogsServiceProvider"
+            ]
+        }
+    }
+}
