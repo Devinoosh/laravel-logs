@@ -45,13 +45,13 @@ Once added, you can log messages and track attribute changes like this:
 ```bash
 $post = Post::find(1);
 
-$post->log('Custom log message')->save();
+$post->log('Custom log message');
 
 // with type => info - warning - error
-$post->log('Custom log message','info')->save();
+$post->log('Custom log message','info');
 
 // with tag
-$post->log('Custom log message','info','tag1')->save();
+$post->log('Custom log message','info','tag1');
 
 ```
 ## Automatically Logging Model Updates with Attribute Changes
