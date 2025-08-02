@@ -4,6 +4,7 @@ namespace Devinosh\Logs\Models;
 
 use Devinosh\Logs\Libs\LogService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 trait HasLog
 {
@@ -32,7 +33,7 @@ trait HasLog
      * @param $tag
      * @return void
      */
-    function log($message='',$type='',$tag='')
+    function log($message='',$type='info',$tag='')
     {
         (new LogService($this))->message($message,$type,$tag)->save();
     }
@@ -45,26 +46,29 @@ trait HasLog
     {
         static::updating(function (Model $model) {
             if (property_exists($model, 'activityLogs') && $model->activityLogs === true) {
+                try{
+                    $changedAttributes = $model->getDirty();
 
-                $changedAttributes = $model->getDirty();
+                    if (! empty($changedAttributes)) {
+                        $changes=[];
 
-                if (! empty($changedAttributes)) {
-                    $changes=[];
+                        $before = array_intersect_key($model->getOriginal(), $changedAttributes);
 
-                    $before = array_intersect_key($model->getOriginal(), $changedAttributes);
+                        foreach ($changedAttributes as $key => $newValue) {
+                            $oldValue = @$before[$key];
+                            $changes[] = [
+                                'key' => $key,
+                                'old_value' => $oldValue,
+                                'new_value' => $newValue,
+                            ];
+                        }
 
-                    foreach ($changedAttributes as $key => $newValue) {
-                        $oldValue = $before[$key];
-                        $changes[] = [
-                            'key' => $key,
-                            'old_value' => $oldValue,
-                            'new_value' => $newValue,
-                        ];
+                        (new LogService($model))->message(__('Logs::messages.update-model',[
+                            'user'=>auth()->check()?__('Logs::messages.by')." ".auth()->user()->name:""
+                        ]))->withChanges($changes)->save();
                     }
-
-                    (new LogService($model))->message(__('Logs::messages.update-model',[
-                        'user'=>auth()->check()?__('Logs::messages.by')." ".auth()->user()->name:""
-                    ]))->withChanges($changes)->save();
+                }catch (\Exception $e){
+                    Log::error($e->getMessage().'| '.$e->getTraceAsString());
                 }
             }
         });

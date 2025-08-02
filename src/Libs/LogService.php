@@ -48,7 +48,7 @@ class LogService
     function save()
     {
         $this->model->logs()->save(new ModelLogs([
-            'user_id' => auth()->check() ? auth()->user()->id : 0,
+            'user_id' => auth()->check() ? auth()->user()->id : null,
             'type' => $this->type,
             'tag' => $this->tag,
             'message' => $this->message,

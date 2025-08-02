@@ -1,6 +1,6 @@
 <?php
 
-namespace Spatie\Skeleton\Tests;
+namespace Devinosh\Logs\Tests;
 
 use PHPUnit\Framework\TestCase;
 
